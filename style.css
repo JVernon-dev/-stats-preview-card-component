@@ -1,0 +1,149 @@
+@font-face {
+    font-family: 'inter';
+    src: url(Inter/Inter-VariableFont_opsz\,wght.ttf);
+}
+@font-face {
+    font-family: 'lexend';
+    src: url(Lexend_Deca/LexendDeca-VariableFont_wght.ttf);
+}
+.box1, .box2{
+    font-family: 'inter';
+}
+*{
+    padding: 0px;
+    margin: 0px;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: hsl(233, 47%, 7%);
+}
+.right{
+    position: relative;
+    display: inline-block;
+}
+.right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(79, 3, 121, 0.6); 
+}
+.imgHeaderDesktop{
+    display: block;
+}
+.imgHeaderMobile{
+    display: none;
+}
+.mainModal{
+    display: flex;
+    flex-direction: row-reverse;
+    max-width: 1080px;
+    max-height: auto;
+    background-color: hsl(244, 38%, 16%);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.mainModal .leftSide>*{
+    min-width: 100% ;
+}
+.mainModal .leftSide{
+    display: grid;
+    grid-template-areas: 
+    "Header Header Header"
+    "content content content"
+    "content content content"
+    "box1 box2 box3";
+    justify-items: center;
+    padding: 64px ;
+}
+.box1{
+    grid-area: Header;
+}
+.box1 .titleHeader{
+    font-size: 37px;
+    color: hsl(0, 0%, 100%);
+}
+.highlight{
+    color: hsl(277, 64%, 61%);
+}
+.box2{
+    box-sizing: border-box;
+    grid-area: content;
+    padding-right: 64px;
+}
+.box2 span{
+    line-height: 1.9;
+    color: hsla(0, 0%, 100%, 0.75);
+    font-size: 15px;
+    font-weight: 200;
+}
+.box3{
+    grid-area: box1;
+}
+.box4{
+    grid-area: box2;
+}
+.box5{
+    grid-area: box3;
+}
+.box3,.box4,.box5{
+    align-self: end;
+}
+.category{
+    font-family: 'lexend';
+    text-transform: uppercase;
+    font-size: 12px; 
+    font-weight: 200;
+    color: hsla(0, 0%, 100%, 0.6);
+}
+.number{
+    font-family: 'inter';
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+@media (max-width: 376px) {
+    body{
+        justify-self: unset;
+        padding: 12% 8% 12% 8%;
+    }
+    .mainModal{
+        max-width: 360px;
+        flex-direction: column;
+    }
+    .imgHeaderDesktop{
+        display: none;
+    }
+    .imgHeaderMobile{
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .mainModal .leftSide{
+        text-align: center;
+    }
+    .mainModal .leftSide{
+        grid-template-areas: 
+        "Header"
+        "content"
+        "content"
+        "box1"
+        "box2"
+        "box3";
+        row-gap: 24px;
+        padding: 12% 8% 12% 8%;
+    }
+    .box1 .titleHeader{
+        font-size: 26px;
+    }
+    .box2{
+        padding: 0px;
+    }
+    .box2 span{
+        line-height: 1.5;
+    }
+}
